@@ -240,7 +240,7 @@ export function normalizeTransaction(
   // When absent, preserve the original sign from the bank.
   const trimmedAmount = tx.transaction_amount.amount.trim();
   let signedAmount: string;
-  if (tx.credit_debit_indicator === 'DBIT') {
+  if ((tx.status === 'PDNG' && tx.credit_debit_indicator === 'CRDT') || (tx.credit_debit_indicator === 'DBIT')) {
     signedAmount = '-' + trimmedAmount.replace(/^[+-]/, '');
   } else if (tx.credit_debit_indicator === 'CRDT') {
     signedAmount = trimmedAmount.replace(/^[+-]/, '');
